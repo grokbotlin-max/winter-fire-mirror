@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>冬天裡的一把火 鏡像練習版</title>
+  <meta name="description" content="打開即可觀看《冬天裡的一把火》暖身操，預設左右鏡像，方便跟著做。">
+  <style>
+    :root {
+      --bg: #fff6eb;
+      --ink: #1a120c;
+      --muted: #5a4a3a;
+      --card: #ffffff;
+      --accent: #c43c11;
+      --accent-ink: #fff;
+      --ok: #0d6a3c;
+      --ok-bg: #e6f6ec;
+      --line: #ead9c6;
+      --btn: #2b2118;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 6.5vw, 2.6rem);
+      line-height: 1.25;
+      margin: 0 0 8px;
+      letter-spacing: 0.02em;
+    }
+    .lead {
+      font-size: clamp(1.1rem, 3.8vw, 1.35rem);
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .status {
+      display: inline-block;
+      font-size: clamp(1.15rem, 4vw, 1.4rem);
+      font-weight: 700;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-radius: 999px;
+      padding: 8px 16px;
+      margin-bottom: 14px;
+    }
+    .status.is-orig {
+      background: #f3eee8;
+      color: var(--btn);
+    }
+    .stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(60, 24, 8, 0.18);
+    }
+    .stage iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      transform-origin: center center;
+    }
+    .stage.is-mirror iframe {
+      transform: scaleX(-1);
+    }
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    button {
+      font-family: inherit;
+      font-size: clamp(1.2rem, 4.4vw, 1.5rem);
+      font-weight: 700;
+      border: 0;
+      border-radius: 16px;
+      padding: 18px 16px;
+      min-height: 64px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+    .toggle {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .row button {
+      background: var(--btn);
+      color: #fff;
+      font-size: clamp(1.05rem, 3.6vw, 1.25rem);
+      padding: 16px 8px;
+    }
+    .speeds {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .speeds button {
+      background: var(--card);
+      color: var(--ink);
+      border: 2px solid var(--line);
+      font-size: clamp(1.05rem, 3.6vw, 1.25rem);
+    }
+    .speeds button.active {
+      background: #2b2118;
+      color: #fff;
+      border-color: #2b2118;
+    }
+    .hint, .note {
+      font-size: clamp(1rem, 3.5vw, 1.15rem);
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+    .note {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    footer {
+      margin-top: 22px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); }
+    @media (max-width: 520px) {
+      .row, .speeds { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>冬天裡的一把火 鏡像練習版</h1>
+    <p class="lead">打開就能看，已幫您左右鏡像，方便對著畫面跟著做。</p>
+    <div id="status" class="status">目前：鏡像</div>
+
+    <div id="stage" class="stage is-mirror">
+      <iframe
+        id="player"
+        src="https://www.youtube.com/embed/r_V0vjBrCYE?playsinline=1&enablejsapi=1&rel=0&modestbranding=1&hl=zh-Hant"
+        title="冬天裡的一把火 鏡像練習版"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        playsinline
+      ></iframe>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="toggle" id="toggle" aria-pressed="true">切換成原始畫面</button>
+      <div class="row">
+        <button type="button" id="play">播放</button>
+        <button type="button" id="pause">暫停</button>
+        <button type="button" id="restart">從頭開始</button>
+      </div>
+      <p class="hint">播放速度（較慢比較好跟著做）：</p>
+      <div class="speeds" role="group" aria-label="播放速度">
+        <button type="button" data-speed="0.75">0.75 倍（較慢）</button>
+        <button type="button" data-speed="1" class="active">正常速度</button>
+        <button type="button" data-speed="1.25">1.25 倍</button>
+      </div>
+      <p class="note">
+        說明：鏡像時，影片裡 YouTube 自己的按鈕也會左右相反，這是正常的。請優先用這一頁下方的大按鈕。若在 LINE 裡無法播放，請點右上角「⋯」，選「在瀏覽器開啟」。
+      </p>
+    </div>
+
+    <footer>
+      本頁只嵌入 YouTube 公開影片，沒有重新上傳。<br>
+      原影片：<a href="https://www.youtube.com/watch?v=r_V0vjBrCYE" rel="noopener" target="_blank">健康2.0《冬天裡的一把火》</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var mirrored = true;
+      var player = null;
+      var stage = document.getElementById("stage");
+      var statusEl = document.getElementById("status");
+      var toggleBtn = document.getElementById("toggle");
+
+      function setMirror(on) {
+        mirrored = on;
+        stage.classList.toggle("is-mirror", on);
+        statusEl.textContent = on ? "目前：鏡像" : "目前：原始";
+        statusEl.classList.toggle("is-orig", !on);
+        toggleBtn.textContent = on ? "切換成原始畫面" : "切換成鏡像畫面";
+        toggleBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        setMirror(!mirrored);
+      });
+
+      function withPlayer(fn) {
+        if (player && typeof player.playVideo === "function") fn(player);
+      }
+
+      document.getElementById("play").addEventListener("click", function () {
+        withPlayer(function (p) { p.playVideo(); });
+      });
+      document.getElementById("pause").addEventListener("click", function () {
+        withPlayer(function (p) { p.pauseVideo(); });
+      });
+      document.getElementById("restart").addEventListener("click", function () {
+        withPlayer(function (p) { p.seekTo(0, true); p.playVideo(); });
+      });
+
+      document.querySelectorAll(".speeds button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var speed = parseFloat(btn.getAttribute("data-speed"));
+          document.querySelectorAll(".speeds button").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          withPlayer(function (p) { p.setPlaybackRate(speed); });
+        });
+      });
+
+      window.onYouTubeIframeAPIReady = function () {
+        player = new YT.Player("player");
+      };
+
+      var tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    })();
+  </script>
+</body>
+</html>
